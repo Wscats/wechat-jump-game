@@ -1,3 +1,5 @@
+'use strict';
+
 ﻿let exec = require('child_process').exec;
 let process = require('child_process');
 let http = require('http');
@@ -44,9 +46,9 @@ http.createServer((req, res) => {
 		case "/jump":
 			// 解决跨域
 			res.setHeader("Access-Control-Allow-Origin", "*")
-			var query = url.parse(req.url).query
+			const query = url.parse(req.url).query
 			console.log(querystring.parse(query))
-			var param = querystring.parse(query)
+			const param = querystring.parse(query)
 			// 触按屏幕时间
 			var t;
 			// 系数5.5
@@ -54,7 +56,7 @@ http.createServer((req, res) => {
 			// 小于10的距离，原地跳
 			if(param.length < 10) {
 				t = 0;
-			} else if(param.length == 9999) {
+			} else if(param.length === 9999) {
 				console.log("重新截图")
 				screencap();
 				res.end('重新截图');
